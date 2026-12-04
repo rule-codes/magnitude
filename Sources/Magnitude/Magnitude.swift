@@ -1,6 +1,6 @@
 public import Tagged
 
-public struct Magnitude<Storage: __Magnitude_Scalar> {
+public struct Magnitude<Storage: __MagnitudeScalar> {
     private let storage: Storage
 
     public init(validating value: Storage) throws(Error) {
@@ -16,9 +16,9 @@ public struct Magnitude<Storage: __Magnitude_Scalar> {
 
 extension Magnitude {
 
-    public typealias Scalar = __Magnitude_Scalar
+    public typealias Scalar = __MagnitudeScalar
 
-    public typealias Representable = __Magnitude_Representable
+    public typealias Representable = __MagnitudeRepresentable
 }
 
 extension Magnitude {
@@ -62,12 +62,12 @@ extension Magnitude: Swift::Comparable {
     }
 #endif
 
-extension Magnitude: __Magnitude_Representable {
+extension Magnitude: __MagnitudeRepresentable {
     public var magnitude: Self { self }
 }
 
-extension Tagged: __Magnitude_Representable
-where Underlying: __Magnitude_Representable, Tag: ~Copyable & ~Escapable {
+extension Tagged: __MagnitudeRepresentable
+where Underlying: __MagnitudeRepresentable, Tag: ~Copyable & ~Escapable {
     public typealias Magnitude = Tagged<Tag, Underlying.Magnitude>
 
     @inlinable
