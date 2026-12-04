@@ -89,7 +89,7 @@ func `nested tagged projection retains every domain layer`() throws {
     )
 }
 
-private struct EncodingScalar: Magnitude::Scalar, Encodable {
+private struct EncodingScalar: Magnitude.Scalar, Encodable {
     let value: Int
 }
 
@@ -99,7 +99,7 @@ extension EncodingScalar {
     static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }
 
-private struct DecodingScalar: Magnitude::Scalar, Decodable {
+private struct DecodingScalar: Magnitude.Scalar, Decodable {
     let value: Int
 }
 
