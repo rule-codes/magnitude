@@ -1,6 +1,6 @@
 # magnitude
 
-Use this package when a value must be a finite, nonnegative amount of some scalar, such as a length, a duration or a count, and you want that checked once at the boundary instead of at every use. Start from `Magnitude<Storage>`, which validates on construction; conform your own scalar type through `Magnitude.Scalar`, and give a domain type a `magnitude` through `Magnitude.Representable`. This package carries no arithmetic; for nonnegative counts that add and subtract, use swift-cardinal, which builds its arithmetic on `Magnitude<Storage>`.
+Use this package when a value must be a finite, nonnegative amount of some scalar, such as a length, a duration or a count, and you want that checked once at the boundary instead of at every use. Start from `Magnitude<Storage>`, which validates on construction; conform your own scalar type through `Magnitude.Scalar`, and give a domain type a `magnitude` through `Magnitude.Representable`. This package carries no arithmetic; for nonnegative counts that add and subtract, use cardinal, which builds its arithmetic on `Magnitude<Storage>`.
 
 ## Laws
 
