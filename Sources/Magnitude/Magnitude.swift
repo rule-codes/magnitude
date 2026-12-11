@@ -1,6 +1,6 @@
 public import Tagged
 
-public struct Magnitude<Storage: __MagnitudeScalar> {
+@frozen public struct Magnitude<Storage: __MagnitudeScalar> {
     private let storage: Storage
 
     public init(validating value: Storage) throws(Error) {

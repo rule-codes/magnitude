@@ -1,6 +1,6 @@
 extension Magnitude {
 
-    public enum Error: Swift::Error, Hashable, Sendable {
+    @frozen public enum Error: Swift::Error, Hashable, Sendable {
         case negative
         case nonfinite
     }
