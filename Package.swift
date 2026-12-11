@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Magnitude", targets: ["Magnitude"])
+        .library(name: "Magnitude", targets: ["Magnitude"]),
+        .library(name: "Magnitude Test Support", targets: ["Magnitude Test Support"]),
     ],
     dependencies: [
         .package(
@@ -28,10 +29,18 @@ let package = Package(
             ],
             path: "Sources/Magnitude"
         ),
+        .target(
+            name: "Magnitude Test Support",
+            dependencies: [
+                .target(name: "Magnitude")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Magnitude Tests",
             dependencies: [
-                .target(name: "Magnitude")
+                .target(name: "Magnitude"),
+                .target(name: "Magnitude Test Support"),
             ],
             path: "Tests/Magnitude Tests"
         ),

@@ -122,3 +122,23 @@ extension DecodingScalar {
         try JSONDecoder().decode(Magnitude<DecodingScalar>.self, from: data)
     }
 }
+
+@Test func `An integer scalar is finite unless it says otherwise`() {
+    func finite<Storage: Magnitude.Scalar>(_ value: Storage) -> Bool { value.isFinite }
+    #expect(finite(Int.min) && finite(Int.max))
+    #expect(finite(Int8.min) && finite(UInt64.max))
+    #expect(finite(Int128.min) && finite(UInt128.max))
+}
+
+@Test func `Encoding writes the bare stored value, with no wrapper`() throws {
+    let double = try JSONEncoder().encode(try Magnitude<Double>(validating: 3.5))
+    let integer = try JSONEncoder().encode(try Magnitude<Int>(validating: 7))
+    #expect(String(decoding: double, as: UTF8.self) == "3.5")
+    #expect(String(decoding: integer, as: UTF8.self) == "7")
+}
+
+@Test func `A magnitude's magnitude is the value itself`() throws {
+    let value = try Magnitude<Int>(validating: 7)
+    requireExactType(value.magnitude, Magnitude<Int>.self)
+    #expect(value.magnitude == value)
+}

@@ -7,6 +7,7 @@ Class: atom.
 ## Products
 
 - `Magnitude` (library)
+- `Magnitude Test Support` (library)
 
 ## Platforms
 
@@ -27,3 +28,10 @@ Class: atom.
 - `Representable` (typealias)
 - `Scalar` (typealias)
 - `Tagged.Magnitude` (typealias)
+
+## Laws
+
+- `Magnitude.Laws.comparison(followsStoredValue:_:)`
+- `Magnitude.Laws.finiteness(isCheckedBeforeSign:)`
+- `Magnitude.Laws.hashing(followsStoredValue:)`
+- `Magnitude.Laws.zero(isCanonical:)`
