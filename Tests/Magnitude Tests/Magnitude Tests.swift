@@ -142,3 +142,43 @@ extension DecodingScalar {
     requireExactType(value.magnitude, Magnitude<Int>.self)
     #expect(value.magnitude == value)
 }
+
+@Test
+func `integer literal is a magnitude without try`() {
+    let count: Magnitude<Int> = 7
+    #expect(count.value == 7)
+    let zero: Magnitude<UInt8> = 0
+    #expect(zero == .zero)
+}
+
+@Test
+func `float literal is a magnitude without try`() {
+    let radius: Magnitude<Double> = 3.5
+    #expect(radius.value == 3.5)
+    let width: Magnitude<Float> = 0.25
+    #expect(width.value == 0.25)
+}
+
+@Test
+func `integer literal fills a floating point magnitude`() {
+    let radius: Magnitude<Double> = 3
+    #expect(radius.value == 3)
+}
+
+@Test
+func `negative literal is refused by the check`() async {
+    #expect(throws: Magnitude<Int>.Error.negative) {
+        try Magnitude<Int>(validating: -1)
+    }
+    #expect(throws: Magnitude<Double>.Error.negative) {
+        try Magnitude<Double>(validating: -3.5)
+    }
+    #if os(macOS) || os(Linux) || os(Windows)
+        await #expect(processExitsWith: .failure) {
+            let _: Magnitude<Int> = -1
+        }
+        await #expect(processExitsWith: .failure) {
+            let _: Magnitude<Double> = -3.5
+        }
+    #endif
+}

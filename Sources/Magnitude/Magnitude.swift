@@ -28,6 +28,30 @@ extension Magnitude {
     public static var zero: Self { Self(validated: .zero) }
 }
 
+extension Magnitude: Swift::ExpressibleByIntegerLiteral
+where Storage: Swift::ExpressibleByIntegerLiteral {
+    public init(integerLiteral value: Storage.IntegerLiteralType) {
+        self.init(literal: Storage(integerLiteral: value))
+    }
+}
+
+extension Magnitude: Swift::ExpressibleByFloatLiteral
+where Storage: Swift::ExpressibleByFloatLiteral {
+    public init(floatLiteral value: Storage.FloatLiteralType) {
+        self.init(literal: Storage(floatLiteral: value))
+    }
+}
+
+extension Magnitude {
+    private init(literal value: Storage) {
+        do throws(Error) {
+            self = try Self(validating: value)
+        } catch {
+            preconditionFailure("A Magnitude literal must be finite and nonnegative")
+        }
+    }
+}
+
 extension Magnitude: Swift::Equatable {}
 
 extension Magnitude: Swift::Hashable where Storage: Swift::Hashable {}
