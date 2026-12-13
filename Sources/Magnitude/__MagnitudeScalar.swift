@@ -6,6 +6,3 @@ public protocol __MagnitudeScalar: Comparable {
 extension __MagnitudeScalar where Self: BinaryInteger {
     @inlinable public var isFinite: Bool { true }
 }
-
-@available(*, deprecated, renamed: "Magnitude.Scalar")
-public typealias Scalar = __MagnitudeScalar
