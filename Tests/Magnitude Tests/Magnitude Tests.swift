@@ -165,7 +165,7 @@ func `integer literal fills a floating point magnitude`() {
     #expect(radius.value == 3)
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `negative literal is refused by the check`() async {
     #expect(throws: Magnitude<Int>.Error.negative) {
         try Magnitude<Int>(validating: -1)
