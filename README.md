@@ -4,6 +4,14 @@ Use this package when a value must be a finite, nonnegative amount of some scala
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/magnitude", branch: "main")`
+- `.product(name: "Magnitude", package: "magnitude")`
+- `.product(name: "Magnitude Test Support", package: "magnitude")`
+
 ## Products
 
 - `Magnitude` (library)
@@ -25,9 +33,11 @@ Class: atom.
 - `Magnitude.Error` (enum)
 - `Magnitude.Representable` (typealias)
 - `Magnitude.Scalar` (typealias)
-- `Representable` (typealias)
-- `Scalar` (typealias)
 - `Tagged.Magnitude` (typealias)
+
+### Magnitude_Test_Support
+
+- `Magnitude.Laws` (enum)
 
 ## Laws
 
