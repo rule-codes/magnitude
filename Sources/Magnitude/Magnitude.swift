@@ -47,7 +47,7 @@ extension Magnitude {
         do throws(Error) {
             self = try Self(validating: value)
         } catch {
-            preconditionFailure("A Magnitude literal must be finite and nonnegative")
+            preconditionFailure()
         }
     }
 }
