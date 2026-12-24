@@ -41,6 +41,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Magnitude"),
                 .target(name: "Magnitude Test Support"),
+                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Magnitude Tests"
         ),
