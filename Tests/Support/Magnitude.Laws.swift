@@ -2,7 +2,6 @@ public import Magnitude
 
 extension Magnitude {
 
-    @frozen
     public enum Laws {}
 }
 
