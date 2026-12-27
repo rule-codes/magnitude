@@ -182,3 +182,25 @@ func `negative literal is refused by the check`() async {
         }
     #endif
 }
+
+@Test
+func `a literal at the edge of the finite nonnegative values is a magnitude`() {
+    #expect(Magnitude<Double>(floatLiteral: .greatestFiniteMagnitude).value == .greatestFiniteMagnitude)
+    #expect(Magnitude<Double>(floatLiteral: -0.0).value.sign == .plus)
+    #expect(Magnitude<Int>(integerLiteral: .max).value == .max)
+}
+
+#if os(macOS) || os(Linux) || os(Windows)
+    @Test(.timeLimit(.minutes(1)))
+    func `a literal just past the finite nonnegative values stops the program`() async {
+        await #expect(processExitsWith: .failure) {
+            _ = Magnitude<Double>(floatLiteral: -.leastNonzeroMagnitude)
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = Magnitude<Double>(floatLiteral: .infinity)
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = Magnitude<Int>(integerLiteral: -1)
+        }
+    }
+#endif

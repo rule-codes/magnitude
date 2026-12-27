@@ -6,14 +6,10 @@
     extension Allocations {
         enum Label {}
 
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let length = Tagged<Label, Magnitude<Swift.Double>>(_unchecked: .zero)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let size = Magnitude<Swift.Double>.zero
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let integer: Swift.Double.IntegerLiteralType = 7
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let float: Swift.Double.FloatLiteralType = 1.5
+        static let length = Tagged<Label, Magnitude<Swift.Double>>(_unchecked: .zero)
+        static let size = Magnitude<Swift.Double>.zero
+        static let integer: Swift.Double.IntegerLiteralType = 7
+        static let float: Swift.Double.FloatLiteralType = 1.5
 
         @Test
         func `Tagged.magnitude`() {
