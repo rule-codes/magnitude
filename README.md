@@ -12,6 +12,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Magnitude", package: "magnitude")`
 - `.product(name: "Magnitude Test Support", package: "magnitude")`
 
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Magnitude` (library)
