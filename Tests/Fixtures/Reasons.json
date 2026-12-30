@@ -1,21 +1,21 @@
 [
   {
     "place": "Sources/Magnitude/Magnitude.swift init call",
-    "digest": "ad9404173d470c24-bea1ecb5681bfa56",
+    "digest": "0010680eaf7762b3-9a22bc2d54cd7f6e",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes this initializer: it can neither throw nor return nothing, so a negative literal stops the program. A value that is no literal goes through init(validating:), which throws.",
     "writer": 9819
   },
   {
     "place": "Sources/Magnitude/Magnitude.swift init call",
-    "digest": "50ba679529a2b006-bea1ecb5681bfa56",
+    "digest": "3ac0fae206f560df-9a22bc2d54cd7f6e",
     "claim": "precondition",
     "reason": "ExpressibleByFloatLiteral fixes this initializer: it can neither throw nor return nothing, so a literal that is negative or not finite stops the program. A value that is no literal goes through init(validating:), which throws.",
     "writer": 9819
   },
   {
     "place": "Sources/Magnitude/Magnitude.swift init precondition",
-    "digest": "b32a9cfa60cd2c91-5c5e3007bca93a3a",
+    "digest": "fb460d17a9a0143d-853c3c069c90c34a",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral and ExpressibleByFloatLiteral fix initializers that can neither throw nor return nothing, and only those two call init(literal:). A literal that is negative or not finite therefore stops the program. A value that is no literal goes through init(validating:), which throws.",
     "writer": 9819
