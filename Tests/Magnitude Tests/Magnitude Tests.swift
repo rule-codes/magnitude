@@ -1,5 +1,6 @@
 import Foundation
 import Magnitude
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
@@ -165,7 +166,7 @@ func `integer literal fills a floating point magnitude`() {
     #expect(radius.value == 3)
 }
 
-@Test(.timeLimit(.minutes(1)))
+@Test(.hang)
 func `negative literal is refused by the check`() async {
     #expect(throws: Magnitude<Int>.Error.negative) {
         try Magnitude<Int>(validating: -1)
@@ -191,7 +192,7 @@ func `a literal at the edge of the finite nonnegative values is a magnitude`() {
 }
 
 #if os(macOS) || os(Linux) || os(Windows)
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a literal just past the finite nonnegative values stops the program`() async {
         await #expect(processExitsWith: .failure) {
             _ = Magnitude<Double>(floatLiteral: -.leastNonzeroMagnitude)
