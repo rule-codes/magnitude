@@ -36,6 +36,18 @@ extension Magnitude.Laws {
 
 extension Magnitude.Laws {
 
+    @inlinable
+    public static func magnitude<Value: Magnitude<Storage>.Representable>(isIdempotentOn value: Value) -> Bool
+    where
+        Value.Magnitude: Magnitude<Storage>.Representable & Equatable,
+        Value.Magnitude.Magnitude == Value.Magnitude
+    {
+        value.magnitude.magnitude == value.magnitude
+    }
+}
+
+extension Magnitude.Laws {
+
     @usableFromInline
     static func validated(_ value: Storage) -> Magnitude? {
         do throws(Magnitude.Error) {

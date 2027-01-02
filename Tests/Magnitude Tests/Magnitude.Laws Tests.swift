@@ -1,4 +1,5 @@
 import Magnitude_Test_Support
+import Tagged
 import Testing
 
 enum `Magnitude.Laws Tests` {}
@@ -40,4 +41,13 @@ extension `Magnitude.Laws Tests`.`Every scalar keeps the laws of Magnitude` {
         #expect(Magnitude<Double>.Laws.hashing(followsStoredValue: -0.0))
         #expect(Magnitude<UInt8>.Laws.hashing(followsStoredValue: UInt8(rhs)))
     }
+
+    @Test(arguments: [0, 2.5, .greatestFiniteMagnitude])
+    func `a magnitude is its own magnitude, also when tagged`(value: Double) throws {
+        let magnitude = try Magnitude(validating: value)
+        #expect(Magnitude<Double>.Laws.magnitude(isIdempotentOn: magnitude))
+        #expect(Magnitude<Double>.Laws.magnitude(isIdempotentOn: Tagged<Distance, _>(_unchecked: magnitude)))
+    }
 }
+
+private enum Distance {}
