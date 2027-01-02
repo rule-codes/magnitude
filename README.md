@@ -48,4 +48,5 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `Magnitude.Laws.comparison(followsStoredValue:_:)`
 - `Magnitude.Laws.finiteness(isCheckedBeforeSign:)`
 - `Magnitude.Laws.hashing(followsStoredValue:)`
+- `Magnitude.Laws.magnitude(isIdempotentOn:)`
 - `Magnitude.Laws.zero(isCanonical:)`
